@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teste WebView WhatsApp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: #25D366;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #128C7E;
+    }
+
+    button.warning {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Teste WebView WhatsApp</h1>
+  <p>Clique nos botões abaixo para testar qual método retorna ao WhatsApp.</p>
+
+  <!-- Método 1: Deep link direto -->
+  <button onclick="voltarDeepLink()">
+    Voltar para WhatsApp (whatsapp://)
+  </button>
+
+  <!-- Método 2: API oficial -->
+  <button class="secondary" onclick="voltarApi()">
+    Voltar para WhatsApp (api.whatsapp.com)
+  </button>
+
+  <!-- Método 3: Redirecionar para conversa específica -->
+  <button class="secondary" onclick="voltarComNumero()">
+    Voltar para conversa específica
+  </button>
+
+  <!-- Método 4: history -->
+  <button class="warning" onclick="voltarHistory()">
+    Voltar (history.back)
+  </button>
+
+  <!-- Método 5: about:blank -->
+  <button class="warning" onclick="fecharSimulado()">
+    Simular fechamento (about:blank)
+  </button>
+
+  <script>
+    function voltarDeepLink() {
+      window.location.href = "whatsapp://send";
+    }
+
+    function voltarApi() {
+      window.location.href = "https://api.whatsapp.com/";
+    }
+
+    function voltarComNumero() {
+      // coloque seu número com DDI e DDD, sem + e sem espaços
+      window.location.href = "https://wa.me/5511999999999";
+    }
+
+    function voltarHistory() {
+      history.back();
+    }
+
+    function fecharSimulado() {
+      window.location.replace("about:blank");
+    }
+  </script>
+
+</body>
+</html>
